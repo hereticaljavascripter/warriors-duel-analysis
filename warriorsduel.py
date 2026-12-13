@@ -272,7 +272,8 @@ def simulateDuelInstance(baseWolf, baseOpponent):
     if "elvenReflexes" in wolf and wolf["elvenReflexes"]==True:
         firstRoundWolf.update({"I": firstRoundWolf["I"]+1})
         for i in range(len(firstRoundWolf["A"])):
-            firstRoundWolf["A"][i].update({"I": firstRoundWolf["A"][i]["I"]+1})
+            if "mount" not in firstRoundWolf["A"][i] or firstRoundWolf["A"][i]["mount"]==False:
+                firstRoundWolf["A"][i].update({"I": firstRoundWolf["A"][i]["I"]+1})
     if "martialProwess" in wolf and wolf["martialProwess"]==True:
         firstRoundWolf.update({"def_ws": firstRoundWolf["def_ws"]+1})
         for i in range(len(firstRoundWolf["A"])):
@@ -311,7 +312,8 @@ def simulateDuelInstance(baseWolf, baseOpponent):
     if "elvenReflexes" in opponent and opponent["elvenReflexes"]==True:
         firstRoundOpp.update({"I": firstRoundOpp["I"]+1})
         for i in range(len(firstRoundOpp["A"])):
-            firstRoundOpp["A"][i].update({"I": firstRoundOpp["A"][i]["I"]+1})
+            if "mount" not in firstRoundOpp["A"][i] or firstRoundOpp["A"][i]["mount"]==False:
+                firstRoundOpp["A"][i].update({"I": firstRoundOpp["A"][i]["I"]+1})
     if "martialProwess" in opponent and opponent["martialProwess"]==True:
         firstRoundOpp.update({"def_ws": firstRoundOpp["def_ws"]+1})
         for i in range(len(firstRoundOpp["A"])):
@@ -651,7 +653,7 @@ def weaponProfile(champion, weapon, **kwargs):
 
 
 #tomb kings
-skeletalSteed={'def_ws': 2, 'S': 3, 'I': 2, 'psychImmune': True}
+skeletalSteed={'specialA': ['mount'], 'def_ws': 2, 'S': 3, 'I': 2, 'psychImmune': True}
 
 #skeleton archer
 champ={'def_ws': 2, 'S': 3, 'I': 2, 'T': 3, 'armour': 6, 'regen': 6, 'undead': True, 'A': [], 'psychImmune': True, 'fear': True}
@@ -701,10 +703,10 @@ tombKingChampions=['masterOfArrows_skeletonArcher', 'masterOfHorse_skeletonHorse
 
 
 #greenskins, ignoring fear of elves
-giantWolf={'def_ws': 3, 'S': 3, 'I': 3}
-giantSpider={'def_ws': 3, 'S': 3, 'I': 4, 'orcsGoblins': True, 'specialA': ["poison"]}
-boar={'def_ws': 3, 'S': 3, 'I': 3}
-bounderSquig={'def_ws': 4, 'S': 5, 'I': 4}
+giantWolf={'specialA': ['mount'], 'def_ws': 3, 'S': 3, 'I': 3}
+giantSpider={'specialA': ['mount'], 'def_ws': 3, 'S': 3, 'I': 4, 'orcsGoblins': True, 'specialA': ["poison"]}
+boar={'specialA': ['mount'], 'def_ws': 3, 'S': 3, 'I': 3}
+bounderSquig={'specialA': ['mount'], 'def_ws': 4, 'S': 5, 'I': 4}
 
 #goblin mob (parry)
 champ={'def_ws': 2, 'S': 3, 'I': 3, 'T': 3, 'armour': 4, 'orcsGoblins': True, 'A': [], 'ld': 9}
@@ -878,8 +880,8 @@ beastmenChampions=['gourgeHorn_singleHand', 'gourgeHorn_great', 'trueHorn_shield
 
 
 #warriors of chaos (excluding chaotic traits similarly to magic weapons, but including cults as being used on the first round of the challenge, though i'm not sure if "fight as if engaged in a challenge" involves command phases or if it is even a good idea)
-chaosSteed={'def_ws': 3, 'S': 4, 'I': 3}
-warhorse={'def_ws': 3, 'S': 3, 'I': 3}
+chaosSteed={'specialA': ['mount'], 'def_ws': 3, 'S': 4, 'I': 3}
+warhorse={'specialA': ['mount'], 'def_ws': 3, 'S': 3, 'I': 3}
 
 #chaos knight of nurgle
 champ={'def_ws': 5, 'S': 4, 'I': 4, 'T': 4, 'markOfNurgle': True, 'ensorcelledWeapons': True, 'armour': 3, 'ward': 6, 'chaosWarriors': True, 'A': [], 'ld': 8}
@@ -1687,7 +1689,7 @@ preceptor_knightsFieryHeart_great=champ
 champ=copy.deepcopy(preceptor_innerCircleKnights_shield)
 champ.update({'hatred': ['orcsGoblins', 'wizards']})
 champ.update({'fieryHeart': True})
-champ.update({'specialA': ['fieryHeart']})
+champ['specialA'].append('fieryHeart')
 champ["A"]=[]
 champ["A"].append(weaponProfile(champ, "singleHand"))
 champ["A"].append(weaponProfile(champ, "singleHand"))
@@ -1698,7 +1700,7 @@ preceptor_innerCircleKnightsFieryHeart_shield=champ
 champ=copy.deepcopy(preceptor_innerCircleKnights_great)
 champ.update({'hatred': ['orcsGoblins', 'wizards']})
 champ.update({'fieryHeart': True})
-champ.update({'specialA': ['fieryHeart']})
+champ['specialA'].append('fieryHeart')
 champ["A"]=[]
 champ["A"].append(weaponProfile(champ, "great"))
 champ["A"].append(weaponProfile(champ, "great"))
@@ -1727,7 +1729,7 @@ preceptor_knightsMorr_great=champ
 champ=copy.deepcopy(preceptor_innerCircleKnights_shield)
 champ.update({'hatred': ['undead']})
 champ.update({'fear': True})
-champ.update({'specialA': ['magical']})
+champ['specialA'].append('magical')
 champ.update({'conditionalWards': {'nonmagical': 6}})
 champ["A"]=[]
 champ["A"].append(weaponProfile(champ, "singleHand"))
@@ -1739,7 +1741,7 @@ preceptor_innerCircleKnightsMorr_shield=champ
 champ=copy.deepcopy(preceptor_innerCircleKnights_great)
 champ.update({'hatred': ['undead']})
 champ.update({'fear': True})
-champ.update({'specialA': ['magical']})
+champ['specialA'].append('magical')
 champ.update({'conditionalWards': {'nonmagical': 6}})
 champ["A"]=[]
 champ["A"].append(weaponProfile(champ, "great"))
@@ -1786,7 +1788,7 @@ preceptor_innerCircleKnightsWhiteWolf_wolfHammer=champ
 imperialChampions=['sergeant_stateTroops_shield', 'sergeant_stateTroops_halberd', 'sergeant_veteranStateTroops_shield', 'sergeant_veteranStateTroops_halberd', 'sergeant_stateMissileTroops', 'leader_militia', 'marksman_archer', 'sharpshooter_outrider', 'veteran_pistolier', 'captain_roadWarden', 'firstKnight_teutogenGuard', 'champion_greatswords_singleHand', 'champion_greatswords_great', 'doomProphet_flagellants', 'preceptor_knights_shield', 'preceptor_knights_great', 'preceptor_innerCircleKnights_shield', 'preceptor_innerCircleKnights_great', 'preceptor_knightsPanther', 'preceptor_innerCircleKnightsPanther', 'preceptor_knightsBlazingSun_shield', 'preceptor_knightsBlazingSun_great', 'preceptor_innerCircleKnightsBlazingSun_shield', 'preceptor_innerCircleKnightsBlazingSun_great', 'preceptor_knightsFieryHeart_shield', 'preceptor_knightsFieryHeart_great', 'preceptor_innerCircleKnightsFieryHeart_shield', 'preceptor_innerCircleKnightsFieryHeart_great', 'preceptor_knightsMorr_shield', 'preceptor_knightsMorr_great', 'preceptor_innerCircleKnightsMorr_shield', 'preceptor_innerCircleKnightsMorr_great', 'preceptor_knightsWhiteWolf_wolfHammer', 'preceptor_innerCircleKnightsWhiteWolf_shield', 'preceptor_innerCircleKnightsWhiteWolf_great', 'preceptor_innerCircleKnightsWhiteWolf_wolfHammer']
 
 #high elves
-elvenSteed={'def_ws': 3, 'S': 3, 'I': 4}
+elvenSteed={'specialA': ['mount'], 'def_ws': 3, 'S': 3, 'I': 4}
 
 #lothern sea guard
 champ={'def_ws': 4, 'S': 3, 'I': 4, 'elvenReflexes': True, 'martialProwess': True, 'T': 3, 'armour': 4, 'A': [], 'ld': 8}
@@ -2052,8 +2054,7 @@ bretonnianChampions=['villein_bowmen', 'yeoman_manAtArms_shield', 'yeoman_manAtA
 
 #wood elves excluding spites
 #elvenSteed from high elves is used
-elvenSteed={'def_ws': 3, 'S': 3, 'I': 4}
-woodElvenSteed={'def_ws': 3, 'S': 4, 'I': 4}
+woodElvenSteed={'specialA': ['mount'], 'def_ws': 3, 'S': 4, 'I': 4}
 
 #atylwyth glade guard / deepwood scout
 champ={'def_ws': 4, 'S': 3, 'I': 4, 'elvenReflexes': True, 'T': 3, 'specialA': ['kinbandAtylwyth'], 'A': [], 'ld': 8}
